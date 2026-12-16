@@ -1,26 +1,27 @@
-# Lingo
+# Words
 
 | Word | Means |
 |---|---|
-| **fraug** | The character: a small handmade clay frog. A species, so fraugs can differ, but the look is fixed: wide flat head, big round white eyes on top, long flat mouth, green clay. |
-| **NFT** | One figure from the collection (Cardano policy `e97a1fdfdac2c03b7dd3195e8781f6569755bcf8035a4a54955d210b`). Always referred to by asset fingerprint, never by a readable name. |
-| **asset ID / fingerprint** | `asset1…` (CIP-14). Also accepted: the full unit hex (policy + name) or just the asset name hex. Gallery files are named by fingerprint. |
-| **SKIN** | A fraug that absorbed one NFT's costume, colors, props and backdrop. Also the page tab where you make them. |
-| **Fraugify** | The button that calls the image model (costs money). |
-| **try** | One generated image. SKINs make one try per press. |
-| **run** | One press of Fraugify (or Redo): the tries it made, its note and its prompt. |
-| **Redo** | A new run for the same NFT, optionally steered by a reason chip or a note. |
-| **reason chip** | Ears · Nose/muzzle · Teeth/whiskers · Eyes/lenses · Glow/background · Not frog enough · Other. Ticking one adds a fix to the redo and is recorded for `make rules`. |
-| **More frog** | The most common note: push the frog head back over the costume. Built into the prompt now. |
-| **Approve** (♥) | Choose a try as the SKIN for that NFT. It locks: no more edits until **Unlock to edit**. |
-| **Set aside** | Park a SKIN that needs thought. **Rerun all set aside** redoes them all. |
-| **Start over** | Archive every run and make a fresh one (old runs are kept). |
-| **REVIEW** | The tab for judging SKINs: Grid or Rows view, To review / Approved / Set aside. |
-| **gallery** | `gallery/<fingerprint>.webp` in the project repo: the shared archive. |
-| **playbook** | `playbook/skins.md`: what the history of approvals and rejects taught, turned into rules. |
-| **trouble traits** | NFT traits that most often needed redos (Snorkel, Angry Eyes, Grey Body, …). Each has its own rule. |
-| **house style** | The rules every SKIN must meet: `rules.md`. |
-| **Meme** | The other mode: drop in a meme and get it back with fraugs in place of the people. |
-| **my fraug** | One saved try chosen as *the* fraug that memes use. SKINs ignore it. |
-| **cap** | Your own monthly spending limit, set by `make init CAP=…` and kept in `data/settings.json` on your machine. Spending stops there. |
-| **init** | `make init`: the required setup step. Saves your cap locally and your fal key in `.env`. `make check-init` says whether it's done. |
+| **fraug** | The character: a small handmade clay frog character. |
+| **fraug** | The tool this skill uses. It runs on your computer, with a page and chat tools. |
+| **SKIN** | A fraug profile picture that took on one figure's costume, colors, props and backdrop. Also the page tab where you make them. |
+| **fingerprint** | `asset1…`, how an NFT is always named here. The page and chat also accept the full unit hex (policy + name), or the name hex alone for the active collection. |
+| **upload** | Any picture you turn into a fraug. It stays on your computer. |
+| **Fraugify** | The button that makes pictures. It costs money. |
+| **try** | One generated picture. |
+| **run** | The tries made by one press or one chat call, with their note and prompt. |
+| **Redo** | A new run for the same NFT or picture, with a reason or a note. |
+| **reason** | Why a try was wrong: `ears` (Ears), `muzzle` (Nose/muzzle), `teeth` (Teeth/whiskers), `eyes` (Eyes/lenses), `background` (Glow/background), `frog` (Not frog enough), `other` (Other). It adds a fix to the redo and is kept as evidence. |
+| **quick note** | A ready-made redo note on the page: **More frog**. |
+| **Approve** (♥) | A person chooses a try as the SKIN. It's locked until **Unlock to edit**. |
+| **Set aside** | Parks a SKIN that needs thought. **Rerun all set aside** redoes them all (paid). |
+| **Start over** | Archives every run and makes a fresh one (paid). Old runs are kept. |
+| **REVIEW** | The page tab for judging SKINs: To review, Approved, Set aside. |
+| **my fraug** | A try you chose as the look memes use. Without one it's the original green fraug. |
+| **collection** | NFTs under one Cardano policy that fraug has been taught. Others work too, but stay on your computer. |
+| **gallery** | A collection's shared SKINs, one per NFT, in `character/collections/<slug>/gallery/`. |
+| **trait rule** | What a trait must look like, sent with every NFT that has it. Taught at `/teach`. |
+| **trait guide** | Approved SKINs that show a trait best, for people and Claude to judge by. |
+| **prescreen** | Claude's first look at new SKINs. A person still decides. |
+| **backtest** | Claude judging SKINs a person already decided, without seeing the decision. |
+| **ledger** | `data/ledger.jsonl`, the local list of every paid run. Your monthly cap is checked against it. |
