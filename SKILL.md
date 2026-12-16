@@ -1,101 +1,81 @@
 ---
 name: fraug-skin
-description: Make, review and contribute fraug SKINs (clay-frog versions of NFTs from one Cardano collection) with the fraug tool and its house style. Use when someone wants to set up the tool, make a SKIN for an asset1 fingerprint, review or redo SKINs, add approved SKINs to the shared gallery, explain the fraug lingo, or propose a house-style rule.
+description: "Turn any picture or NFT into a fraug (a small handmade clay frog character), as a profile picture or as a meme with fraugs in place of its people. Use when someone wants a fraug pfp, avatar or SKIN, uploads a picture or a meme to turn into fraugs, gives a Cardano NFT (an asset1 fingerprint or unit hex), or asks for another try. Also use to set up the fraug tool, review or share SKINs, teach it a trait or a collection, or explain its words."
 ---
 
-# fraug SKIN
+# Make a fraug
 
-A **SKIN** is a fraug (a handmade clay frog character) that has absorbed one NFT figure like a
-mutation: still unmistakably a frog first, wearing the figure's costume. The NFTs all come from
-one Cardano collection, policy `e97a1fdfdac2c03b7dd3195e8781f6569755bcf8035a4a54955d210b`.
-The shared archive is a gallery of approved SKINs, one per NFT, named by asset fingerprint.
+fraug is a small handmade clay frog character. This skill makes two things with it:
 
-Two repos:
+- **a profile picture (a SKIN):** a fraug wearing what a figure wears, from any Cardano NFT or
+  any picture;
+- **a meme:** the person's picture with every person in it replaced by a fraug.
 
-- **[sma11world/fraug](https://github.com/sma11world/fraug)**: the tool (local web page + image model calls), the gallery, the CI check.
-  SKINs are made here and PR'd here.
-- **[sma11world/fraug-skin](https://github.com/sma11world/fraug-skin)** (this one): setup, the lingo and the house-style rules. It is exported from the
-  tool's code (`make skill`), so the rules here are exactly what the generator sends.
+## Always
 
-Read `references/lingo.md` before talking to the user about the page, and
-`references/rules.md` before judging a SKIN.
+- **Ask before every paid call.** Say what you'll make, how many pictures and what they cost, then
+  wait for a yes. A yes covers only what you described. Take prices from `init`, never from memory.
+- **Never approve, save a rule or spend on your own.** Those are the person's clicks and answers.
+- **Never handle the fal key.** Don't ask for it in chat, don't read or print `.env`, and don't put
+  a key in a command. The person types it into their own terminal.
+- **Name NFTs only by fingerprint** (`asset1…`). Never write an NFT's readable name or its
+  collection's name in chat, file names, commits or pull requests.
 
-## Naming rule (always)
+## 1. Connect
 
-Refer to NFTs **only by asset ID**: the `asset1…` fingerprint. Never write an NFT's readable
-name, or the collection's name, in chat, commits, PR titles, file names or notes. Hex IDs the
-tool shows are fine to paste into the page, but quote fingerprints everywhere else.
+If you have the fraug chat tools (`init`, `make_skin`, `regen_skin`, `fraugify_meme`, `spend`),
+call `init` first, once per session. It's free, and the other tools refuse until it has run. If it
+says setup is missing, go through `references/setup.md` with the person.
 
-## Step 0: setup (required before anything else)
+If you don't have them, the tool isn't connected. It runs on the person's own computer with their
+own key, so it needs Claude Code or Claude Desktop. In a browser or on a phone, say so and stop:
+don't draw a fraug some other way. On their computer, offer to connect it, or to use its page
+instead: both are in `references/setup.md`.
 
-Every session, before making, redoing or batching anything, run in the tool folder:
+## 2. Make it
 
-```sh
-make check-init
-```
+| They want | Call | Pictures paid for |
+|---|---|---|
+| A fraug from an NFT | `make_skin(asset="asset1…")` | 1, or none if it's already approved or in the shared gallery |
+| A fraug from a picture | `make_skin(image_path="/full/path.png")` | 1 |
+| Another try, or a change | `regen_skin(…, note="…")` with the same asset or picture | 1 |
+| A meme | `fraugify_meme(image_path="/full/path.png")` | a few: `init` says how many |
+| A meme with one NFT's fraug | the same, with `asset="asset1…"` | a few |
+| What's spent and left | `spend()` | none |
 
-It prints `Ready: …` or says what is missing. If the tool isn't cloned yet, or the check fails
-(new clone, settings deleted, key missing), **stop and do setup first**. Nothing that spends
-money may run until `make check-init` says Ready.
+- The tools read pictures from the computer. If one was only pasted in the chat, ask for its path.
+- If it's unclear whether they want a profile picture or a meme, ask. One character alone is
+  usually a profile picture; people in a scene are a meme.
+- If `make_skin` returns a SKIN free, show it. Make another only if they want one: that's
+  `regen_skin`, and it's paid.
+- Afterwards show every try with its file path, look at each yourself, and say plainly what is
+  off (`references/rules.md`). Then offer one redo with a short, concrete note.
+  For example: "more frog".
+- A meme has no redo of one picture: calling `fraugify_meme` again pays for all its tries again.
 
-1. Clone and install: `git clone https://github.com/sma11world/fraug.git`, `cd fraug`, `make setup` (Python 3.11).
-2. **Ask the user** (don't assume):
-   - their **monthly spending cap** in USD. The tool refuses any run that would pass it.
-     Suggest starting small ($10–20) if they're unsure. Each try costs the price in
-     `config.json` (about $0.04), paid by whoever owns the key.
-   - how many SKINs `make batch` should make at once (`WORKERS`, default 4).
-3. **The fal key is the user's own and never passes through you.** Tell them to create one at
-   https://fal.ai/dashboard/keys and then run, in their own terminal:
-   `make init CAP=<cap> WORKERS=<n>`. It asks for the key with hidden input. If they'd rather,
-   `make init` leaves `FAL_KEY=your-fal-key-here` in `.env` for them to replace in an editor.
-   Never ask for the key in chat, never read, print or `cat` `.env`, never put a key in a
-   command line.
-4. Run `make check-init` and confirm it says Ready.
+## 3. Keep it
 
-Settings stay on this machine: the cap in `data/settings.json`, the key in `.env`. Both are
-gitignored and readable only by the user. Each contributor has their own key and cap; nothing is
-shared. Never commit, copy or upload them. To change the cap later, `make init CAP=<new cap>`
-(the key is kept).
+- **A meme** is finished: its files are at the paths you showed. Copy the one they like wherever
+  they want it.
+- **A profile picture** is kept once the person approves it. Ask them to run
+  `.venv/bin/fraug run` in the tool's folder (`init` says where it is), open http://127.0.0.1:8765,
+  go to **REVIEW** and press **♥ Approve**. It's then locked: `regen_skin` refuses until they press **Unlock to edit**.
+- SKINs of fraug's own collections can be shared (`references/contributing.md`). Everything else
+  stays on their computer.
 
-Then `make run` and open http://127.0.0.1:8765. The page only answers on this machine.
+## If it says no
 
-## Making SKINs
+- **The run would pass the monthly cap**: the cap did its job. Tell them what's left. Only they can
+  raise it, with `.venv/bin/fraug init --cap <amount>`.
+- **The image model failed**: say what it said. Don't retry without asking.
+- Anything else: the table in `references/setup.md`.
 
-Ask before every command that spends, with the estimate (tries × price).
+## When they ask for more
 
-- **One:** the **SKIN** tab on the page: paste an asset ID (`asset1…` fingerprint, or the hex
-  the tool accepts) or press **Random**, then **Fraugify**. One try per press.
-- **Many:** `make batch N=20` (about N × $0.04, more with redos). It skips every NFT already in
-  `gallery/`, so nobody pays for one the archive has.
-
-## Reviewing
-
-Use the **REVIEW** tab. Judge every image at full size before approving, not from the
-thumbnail. Check it against `references/rules.md`: frog head first, big white eyes on top,
-flat mouth, mostly green clay, no ears, nose, teeth, whiskers or tags, opaque lenses, a flat
-bright backdrop in the figure's color.
-
-- **♥ Approve** locks the pick. It is copied to `collection/skins/<fp>.png` (full size, kept
-  local) and `gallery/<fp>.webp` (the shared copy), and recorded in `picks/approved.json`.
-- **Redo** with a reason chip (Ears, Nose/muzzle, Teeth/whiskers, Eyes/lenses,
-  Glow/background, Not frog enough, Other) adds a targeted fix to the next try.
-- **Set aside** parks it; **Rerun all set aside** gives each a fresh try.
-
-## Contributing SKINs to the archive
-
-1. Approve on the page (this writes the WebP and the picks entry), or run `make gallery` for
-   PNGs approved earlier.
-2. `make check-gallery` must say `gallery OK`.
-3. On a branch, commit only `gallery/*.webp` and `picks/approved.json`, then open a PR on
-   [sma11world/fraug](https://github.com/sma11world/fraug). Never commit `.env`, `data/`, `library/` or `collection/`. CI checks that each
-   file is named by a fingerprint in `picks/fingerprints.txt`, is a 1024x1024 WebP, and has a
-   matching picks entry. The maintainer merges what fits the house style. Replacing an
-   existing SKIN needs a reason in the PR description.
-
-## Proposing a rule
-
-When the same miss keeps coming back (for example a trait whose SKINs keep needing redos),
-`make rules` in the tool writes `playbook/report.md` (local) with retry rates and rule
-candidates. To propose a rule, open a PR on [sma11world/fraug](https://github.com/sma11world/fraug) that edits `src/fraug/playbook.py` (a
-`TRAITS` line for one trait, `GENERAL` for all) and `playbook/skins.md`. Show approved and
-rejected examples by fingerprint. Once it's merged, the maintainer re-exports this skill.
+| They want to | Open |
+|---|---|
+| Set up, connect a chat app, use their own pictures of fraug, fix a problem | `references/setup.md` |
+| Have SKINs looked at, or judge one | `references/reviewing.md` and `references/rules.md` |
+| Share SKINs, teach a trait, propose a rule, add a collection | `references/contributing.md` |
+| Know what a word means | `references/lingo.md` |
+| Know why the rules are what they are | `references/history.md` |
