@@ -73,7 +73,7 @@ model is told that it is one. Restart the page or the chat app afterwards.
 | "Call init first" | Call `init`: every new chat starts with it. |
 | "This run would cost …" | Wait for next month, or the person raises the cap (step 2). |
 | "Couldn't reach the blockchain or IPFS" | Public servers limit requests. Wait a minute and try again. |
-| "isn't in the collection" | A fingerprint works only for the active collection. For another NFT use its full unit hex (policy + name). |
+| "That fingerprint isn't in" | For an NFT of another policy, put its policy ID before the fingerprint (`<policy ID> asset1…`), or use its full unit hex (policy + name). |
 | "has no image metadata on-chain" | Save the NFT's picture and use that instead. |
 | "has an approved SKIN, which is locked" | The person presses **Unlock to edit** on the page. |
 | `character/` can't be used | `.venv/bin/fraug check-character` names each problem. |
