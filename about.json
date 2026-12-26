@@ -1,0 +1,57 @@
+{
+ "name": "fraug skin",
+ "github": "sma11world",
+ "line": "Turns any picture, NFT or meme into a fraug, a small handmade clay frog. It uses a paid picture service, on your own account.",
+ "by": "Made by sma11world, with AI.",
+ "license": "MIT license. The fraug pictures are CC BY 4.0",
+ "licenseLong": "The code and text are free, MIT license. The fraug pictures are CC BY 4.0, so credit \"fraug\" with a link to this repo. This is fan-made art. It is not affiliated with or endorsed by the NFT collection's creators.",
+ "story": "People looked at every picture and wrote down why it had to be made again. The notes that kept coming back became rules. The first try got approved 26% of the time at the start, and 73% after the rule that says to put the frog first. In each pair, the left one was made again and the right one was approved.",
+ "pictures": [
+  {
+   "n": 1,
+   "file": "final/fraug.jpg",
+   "alt": "A plain green clay frog",
+   "caption": "This is fraug, before he turns into anybody."
+  },
+  {
+   "n": 2,
+   "file": "final/background.jpg",
+   "alt": "A clay frog with a cheese hat, a grey headset, small wings and a blue tie",
+   "caption": "He has a cheese hat, a headset and wings."
+  },
+  {
+   "n": 3,
+   "file": "final/eyewear.jpg",
+   "alt": "A clay frog in pixel sunglasses and an orange shirt",
+   "caption": "He has pixel sunglasses and a green potion in his pocket."
+  },
+  {
+   "n": 4,
+   "file": "final/frog.jpg",
+   "alt": "A clay frog with an orange snorkel mask and blue lasers coming out of his eyes",
+   "caption": "He has a snorkel and laser eyes."
+  },
+  {
+   "n": 5,
+   "file": "final/eyes.jpg",
+   "alt": "A clay frog with a purple horn, a white shirt and a grey tail",
+   "caption": "He has a purple horn and a tail."
+  }
+ ],
+ "install": [
+  "It works inside Claude Code. You need a Mac or Linux computer, Python 3.11 and your own fal.ai account. A picture costs about 4 cents, and you are asked before anything is paid.",
+  "1. Get the tool.",
+  {
+   "code": "git clone https://github.com/sma11world/fraug-skin.git ~/.claude/skills/fraug-skin"
+  },
+  "2. Start Claude Code and say \"set up fraug\".",
+  "3. Ask for one.",
+  {
+   "code": "make me a fraug from ~/Pictures/me.png\nturn this meme into fraugs: ~/Desktop/meme.png\nmake a fraug of asset1…"
+  }
+ ],
+ "does": "You give it any picture or NFT, and it remakes whoever is in it as one clay frog, with their own clothes and details. Drop in a meme, and it comes back with fraugs in place of the people.",
+ "use": "You need a Mac or Linux computer, Python 3.11 and your own [fal.ai](https://fal.ai) account, because you pay for your own pictures. A picture costs about 4 cents.\n\n    git clone https://github.com/sma11world/fraug-skin.git ~/.claude/skills/fraug-skin\n\nThen start Claude Code and say one of these:\n\n- \"set up fraug\"\n- \"make me a fraug from ~/Pictures/me.png\"\n- \"turn this meme into fraugs: ~/Desktop/meme.png\"\n- \"make a fraug of asset1…\"\n\nClaude finds the tool that makes the pictures, or offers to get it, and walks you through the rest. It works in Claude Code, and in Claude Desktop with the chat tools connected ([setup](references/setup.md)). Claude in a browser or on a phone can't make pictures with it, because the tool and your key stay on your computer.",
+ "works": "- `SKILL.md` tells Claude what to do.\n- `references/rules.md` has the house rules. They are learned from rejections: every redo records why, and repeat misses become rules.\n- `references/reviewing.md` explains how pictures get checked. Claude looks first, and a person confirms.\n- `references/contributing.md` is about sharing and teaching.\n- `references/setup.md` has setup and problems, and `references/lingo.md` has the words.\n\nThe tool, the gallery and the rules live in [fraug](https://github.com/sma11world/fraug).",
+ "know": "- You are asked before anything is paid. Claude says what it will make and what it costs.\n- Your key never goes through Claude. You type it into your own terminal. A monthly cap you choose is checked before every paid picture.\n- Pictures that exist are free. If somebody already shared one for your NFT, you get that.\n- You decide what is kept. Claude never approves a picture for you.\n- This skill is written by `fraug skill` from the fraug project, so change it there, not here."
+}

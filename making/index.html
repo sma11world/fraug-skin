@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>fraug skin: how it was made</title>
+<meta name="description" content="Turns any picture, NFT or meme into a fraug, a small handmade clay frog. It uses a paid picture service, on your own account."><meta property="og:title" content="fraug skin"><meta property="og:description" content="Turns any picture, NFT or meme into a fraug, a small handmade clay frog. It uses a paid picture service, on your own account."><meta property="og:image" content="https://sma11world.github.io/fraug-skin/making/final/fraug.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../look/favicon.png"><link rel="stylesheet" href="../look/style.css"></head><body><main>
+<header><h1>fraug skin</h1><a href="https://sma11world.github.io/sma11world/" aria-label="sma11world"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../look/globe.png"><img src="../look/globe.gif" width="256" height="256" alt=""></picture></a></header>
+<p>Turns any picture, NFT or meme into a fraug, a small handmade clay frog. It uses a paid picture service, on your own account.</p>
+<div class="go"><a class="main" href="../tool/index.html">make one</a><a href="../index.html">the pictures</a><a href="https://github.com/sma11world/fraug-skin">get the tool</a></div>
+<figure id="chosen" hidden><img alt=""><figcaption></figcaption><p><a>make one</a></p></figure>
+<h2>every change</h2>
+<p>People looked at every picture and wrote down why it had to be made again. The notes that kept coming back became rules. The first try got approved 26% of the time at the start, and 73% after the rule that says to put the frog first. In each pair, the left one was made again and the right one was approved.</p>
+<section class="step"><img src="001.jpg" loading="lazy" alt="The picture after change 1"><div><h3>1. More frog</h3><p>A big black hood hid the shape of his head. Now you always see the whole frog head, and only the costume comes from the other picture.</p></div></section>
+<section class="step"><img src="002.jpg" loading="lazy" alt="The picture after change 2"><div><h3>2. Only two eyes</h3><p>He got extra eyes on his face. Now his two big white eyes show up once, on top of his head.</p></div></section>
+<section class="step"><img src="003.jpg" loading="lazy" alt="The picture after change 3"><div><h3>3. One pair of glasses</h3><p>He was wearing two pairs at the same time. Now he gets one, and nothing shows through it.</p></div></section>
+<section class="step"><img src="004.jpg" loading="lazy" alt="The picture after change 4"><div><h3>4. No glow</h3><p>The background went black, and he was glowing. Now it is a plain, bright wall in the same color as the original picture.</p></div></section>
+<script>
+const PICTURES = {"1":["final/fraug.jpg","This is fraug, before he turns into anybody.","A plain green clay frog"],"2":["final/background.jpg","He has a cheese hat, a headset and wings.","A clay frog with a cheese hat, a grey headset, small wings and a blue tie"],"3":["final/eyewear.jpg","He has pixel sunglasses and a green potion in his pocket.","A clay frog in pixel sunglasses and an orange shirt"],"4":["final/frog.jpg","He has a snorkel and laser eyes.","A clay frog with an orange snorkel mask and blue lasers coming out of his eyes"],"5":["final/eyes.jpg","He has a purple horn and a tail.","A clay frog with a purple horn, a white shirt and a grey tail"]};
+function choose() { const n = location.hash.slice(1), p = PICTURES[n], f = document.getElementById('chosen'); f.hidden = !p; if (!p) return; const i = f.querySelector('img'); i.src = p[0]; i.alt = p[2]; f.querySelector('figcaption').textContent = p[1]; f.querySelector('a').href = '../tool/index.html'; }
+addEventListener('hashchange', choose); choose();
+</script>
+<footer>Free, MIT license. The fraug pictures are CC BY 4.0. Made by <a href="https://sma11world.github.io/sma11world/">sma11world</a>, with AI.</footer>
+</main></body></html>
