@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>fraug skin: how it was made</title>
+<meta name="description" content="From my 3D frog, to a LoRA, to one clay picture, to a pipeline that learns from its own mistakes."><meta property="og:title" content="fraug skin: how it was made"><meta property="og:description" content="From my 3D frog, to a LoRA, to one clay picture, to a pipeline that learns from its own mistakes."><meta property="og:image" content="https://sma11world.github.io/fraug-skin/making/final/fraug.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../look/favicon.png"><link rel="stylesheet" href="../look/style.css"><style>
+.lede { font-size: 1.25em; line-height: 1.4; }
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
+.nums b { display: block; color: var(--green); font-weight: 400; font-size: clamp(28px, 5vw, 48px); line-height: 1.1; }
+.nums li { font-size: 16px; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0 8px; }
+.wall { gap: 16px; }
+.trio.wall img, .duo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.dozen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 24px 0 8px; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0 8px; } .duo figure { margin: 0; } .duo + p:not(.gray) { margin-top: 24px; }
+.wide { display: grid; grid-template-columns: 1.341fr 1.816fr; gap: 16px; margin: 24px 0 16px; }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 0 8px; } .four img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; }
+.ref { max-width: 520px; margin: 24px 0 8px; }
+.flow { margin: 24px 0; padding: 0; list-style: none; counter-reset: s; border-top: 1px solid #ddd; }
+.flow li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 200px) minmax(0, 1fr); gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid #ddd; }
+.flow li::before { content: counter(s); color: var(--green-dark); }
+table { width: 100%; border-collapse: collapse; margin: 24px 0; } th, td { padding: 12px 16px 12px 0; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; font-weight: 400; } thead th { color: #767676; font-size: 16px; }
+@media (max-width: 760px) { table, tbody, tr, td { display: block; } thead { display: none; } tr { padding: 14px 0; border-bottom: 1px solid #ddd; } td { padding: 0; border: 0; } td:first-child { color: var(--green-dark); } .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trio, .duo { gap: 8px; } .dozen { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .wide { grid-template-columns: 1fr; gap: 8px; margin-bottom: 8px; } .four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .flow li { grid-template-columns: 28px minmax(0, 1fr); } .flow li span { grid-column: 2; } }
+</style></head><body><main>
+<header><h1>fraug skin</h1><a href="https://github.com/sma11world" aria-label="sma11world"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../look/globe.png"><img src="../look/globe.gif" width="256" height="256" alt=""></picture></a></header>
+<p class="lede">I made a frog in 3D, trained a model on him, turned that into one clay picture, and built a pipeline that can turn him into anybody.</p>
+<p>The new part is that it learns without training. When people keep rejecting pictures for the same reason, that reason becomes a rule, and the next ones come out better.</p>
+<nav class="go" aria-label="This tool"><a class="main" href="../tool/index.html">make one</a><a href="../index.html">pictures</a><a href="../gallery/index.html">all fraugs</a><span aria-current="page">how it was made</span><a href="https://github.com/sma11world/fraug-skin">get the tool</a></nav>
+<ul class="nums"><li><b>8</b>LoRAs trained on him</li><li><b>1</b>picture that replaced them</li><li><b>4,694</b>pictures made with it</li><li><b>3,143</b>made the cut</li></ul>
+
+<h2>1. <a href="https://github.com/sma11world/fraug-3d">My frog</a></h2>
+<p>fraug started as my own 3D character. I rendered him from the front, the side and full body, with close-ups of his hands and feet. Those renders were the first training set.</p>
+<div class="duo"><img src="how/og-pfp.jpg" alt="The original frog pfp, in profile with a sma11 world logo on his white shirt"><img src="how/art-1.jpg" alt="The 3D frog from the front, bright green with big lips"><img src="how/art-2.jpg" alt="The 3D frog standing, full body"><img src="how/art-3.jpg" alt="The 3D frog from the side, leaning forward"></div>
+<p class="gray">My original pfp, then my renders from October 2026.</p>
+<p>You can have him. The 3D model is free, rigged and ready to pose or animate, in Blender, Unity, Unreal or on the web: <a href="https://github.com/sma11world/fraug-3d">get fraug in 3D</a>.</p>
+
+<h2>2. The LoRA</h2>
+<p>A LoRA is a small add-on that teaches an image model one new thing. Mine taught FLUX.1 [dev] who fraug is. I trained eight in six days. The first had 12 pictures. By version 6 it had 75, because the best pictures from earlier versions went back in to train the later ones.</p>
+<p>A second model, a ControlNet, held his outline still, so only his clothes changed.</p>
+<div class="dozen"><img src="how/lora-1.jpg" loading="lazy" alt="The frog in profile with a brown cowboy hat and red bandana"><img src="how/lora-2.jpg" loading="lazy" alt="The frog in profile with a purple wizard hat with gold stars"><img src="how/lora-3.jpg" loading="lazy" alt="The frog in profile with a samurai helmet with gold horns"><img src="how/lora-4.jpg" loading="lazy" alt="The frog in profile with a gold crown and a red royal robe"><img src="how/lora-5.jpg" loading="lazy" alt="The frog in profile with a bobble hat and a red plaid shirt"><img src="how/lora-6.jpg" loading="lazy" alt="The frog in profile with a red firefighter helmet"><img src="how/lora-7.jpg" loading="lazy" alt="The frog in profile with a yellow hard hat and an orange safety vest"><img src="how/lora-8.jpg" loading="lazy" alt="The frog in profile with a graduation cap"><img src="how/lora-9.jpg" loading="lazy" alt="The frog in profile with big black headphones"><img src="how/lora-10.jpg" loading="lazy" alt="The frog in profile with a black beret and a striped shirt"><img src="how/lora-11.jpg" loading="lazy" alt="The frog in profile with a white sailor cap"><img src="how/lora-12.jpg" loading="lazy" alt="The frog in profile with a straw sombrero and a colorful shirt"></div>
+<p class="gray">Made with the LoRA. Same frog, same pose, new outfit every time. FLUX.1 [dev] is under a <a href="https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md">non-commercial license</a>.</p>
+<p>It knew him, but mostly from one side, and every new idea meant more training.</p>
+
+<h2>3. One picture</h2>
+<p>We sculpted fraug in Blender. Then we put three or four characters through the same steps as above, until we found one we liked.</p>
+<p>This is the one we kept: fraug in clay, with no costume. It has everything that makes him fraug: two big eyes on top, a wide flat mouth, soft matte clay.</p>
+<figure class="ref"><img src="how/reference.jpg" alt="fraug, a plain green clay frog, head and shoulders on grey"><figcaption>The reference. Every SKIN in the gallery starts from this one picture.</figcaption></figure>
+<div class="duo"><figure><img src="how/sculpt-1.jpg" loading="lazy" alt="Our Blender sculpt in plain grey, standing with his hands up"></figure><figure><img src="how/new-1.jpg" loading="lazy" alt="The new frog in plain grey, standing"></figure><figure><img src="how/sculpt-2.jpg" loading="lazy" alt="Our Blender sculpt up close, big lips and round eyes"></figure><figure><img src="how/new-2.jpg" loading="lazy" alt="The new frog up close, with a wide flat mouth"></figure></div>
+<p>Newer models can follow a picture without being trained on it. The reference took over the LoRA's job, and nobody has to train anything to use him.</p>
+
+<h2>4. Picking the model</h2>
+<p>I gave three models the same reference and the same three memes, three tries each.</p>
+<table><thead><tr><th>Model</th><th>License</th><th>What happened</th></tr></thead><tbody>
+<tr><td>FLUX.2 [dev]</td><td><a href="https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.md">FLUX Non-Commercial License</a></td><td>Didn't get him right.</td></tr>
+<tr><td>Nano Banana 2.1</td><td>Closed model, <a href="https://ai.google.dev/gemini-api/terms">Google's API terms</a></td><td>Drifted away from his look.</td></tr>
+<tr><td>GPT Image 2.5</td><td>Closed model, <a href="https://openai.com/policies/services-agreement/">OpenAI's terms</a></td><td>Closest to fraug, and it kept the layout and the captions. This one won.</td></tr></tbody></table>
+<p class="gray">All three ran through <a href="https://fal.ai">fal.ai</a>. fraug is free and nothing here is for sale.</p>
+
+<h2>5. The SKIN pipeline</h2>
+<p>A SKIN is fraug after he absorbs another character. He stays a frog. The clothes, props and colors come from the other one.</p>
+<ol class="flow">
+<li><b>Read</b><span>You give it a picture or an NFT. For an NFT, it reads the list of traits.</span></li>
+<li><b>Pick the rules</b><span>House rules go on every picture. Trait rules only join when that trait is there, like how a snorkel sits or where a hat goes.</span></li>
+<li><b>Build the prompt</b><span>The reference, the character and the rules get put together the same way every time.</span></li>
+<li><b>Check the money</b><span>It looks at your monthly cap before it pays for anything. A picture is about 4 cents.</span></li>
+<li><b>Make it</b><span>The model draws it. Big batches run several at once.</span></li>
+<li><b>Look at it</b><span>Claude can look first, at full size, and suggest keep or redo. A person always decides.</span></li>
+<li><b>Learn</b><span>Every redo saves the reason. Reasons that keep coming back become new rules, and those go back to step 2.</span></li>
+</ol>
+
+<h2>6. It learns from the bad ones</h2>
+<p>This is the part I like most. The model never gets retrained. The rules do. At the start, 26% were approved on the first try. After the rule that puts the frog first, it was 73%. After the first full set of rules, 92% needed no retry.</p>
+<div class="trio wall"><img src="how/best-1.jpg" loading="lazy" alt="fraug with a glowing green visor and a torn black jacket"><img src="how/best-2.jpg" loading="lazy" alt="fraug with long horns, an orange snorkel and a purple light sword"><img src="how/best-3.jpg" loading="lazy" alt="fraug in rainbow colors with pixel sunglasses and a gold halo"><img src="how/best-4.jpg" loading="lazy" alt="An all-white fraug with spiral eyes and a black jacket"><img src="how/best-5.jpg" loading="lazy" alt="fraug painted like planet Earth, in a space suit"><img src="how/best-6.jpg" loading="lazy" alt="fraug with a cheese hat, horns, a snorkel and a scythe"><img src="how/best-7.jpg" loading="lazy" alt="fraug with a cheese hat, X eyes and a leather jacket"><img src="how/best-8.jpg" loading="lazy" alt="fraug with red horns and blue lasers coming out of his eyes"><img src="how/best-9.jpg" loading="lazy" alt="fraug with ram horns, an 8-ball on his head and a red track jacket"></div>
+<p class="gray">Nine of the 3,143. Same frog every time, no training.</p>
+<p><a href="../gallery/index.html">See them all</a></p>
+
+<h2>7. The memes</h2>
+<p>This is what it was built for first. Drop in a meme and everybody in it turns into fraug. The pose, the clothes, the background and the words stay where they were.</p>
+<div class="wide"><img src="how/meme-1.jpg" loading="lazy" alt="fraug in a striped shirt and suspenders at an office desk, fingers pressed together. It says: New year, new mental issues"><img src="how/meme-2.jpg" loading="lazy" alt="fraug twice, side by side: first calm, then with his mouth wide open in shock"></div>
+<div class="four"><img src="how/meme-3.jpg" loading="lazy" alt="fraug in a suit with his hand over his face"><img src="how/meme-4.jpg" loading="lazy" alt="fraug in a lab coat sipping tea"><img src="how/meme-5.jpg" loading="lazy" alt="fraug leaning back with a glass of red wine"><img src="how/meme-6.jpg" loading="lazy" alt="fraug wrapped up in a blanket"></div>
+<p class="gray">Each one started as a screenshot.</p>
+<p>Nobody cuts anything out or draws a mask. The model gets the meme first and fraug second, then the same kind of written rules. You get three tries and keep the funniest one. It can also use one of your own SKINs, so the frog in the meme is yours. That's the one with the tea.</p>
+
+<h2>8. Use it for your own character</h2>
+<p>None of this is stuck to fraug. His picture and his rules live in one folder, and the engine doesn't know his name. One command starts a project for your character, with the same page, the same review and the same way of learning. It works from a chat with Claude or from a page on your computer.</p>
+<div class="go"><a class="main" href="https://github.com/sma11world/fraug/blob/main/docs/your-own-character.md">use your character</a></div>
+<footer>Free, MIT license. The fraug pictures are CC BY 4.0. Made by <a href="https://github.com/sma11world">sma11world</a>, with AI.</footer>
+</main></body></html>

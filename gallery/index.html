@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>fraug skin: all fraugs</title>
+<meta name="description" content="3,143 fraugs out of one pipeline. Browse them all."><meta property="og:title" content="fraug skin: all fraugs"><meta property="og:description" content="3,143 fraugs out of one pipeline. Browse them all."><meta property="og:image" content="https://sma11world.github.io/fraug-skin/making/final/fraug.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../look/favicon.png"><link rel="stylesheet" href="../look/style.css"><style>
+.all { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.all a { position: relative; overflow: hidden; display: block; background: #eee; aspect-ratio: 1; }
+.all img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.all a:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+.find input { width: min(260px, 60vw); height: 36px; margin-left: 8px; padding: 0 4px; border: 0; border-bottom: 1px solid #ddd; border-radius: 0; background: none; color: #000; font: inherit; }
+.pic { position: relative; overflow: hidden; width: min(100%, calc(100dvh - 210px)); margin: 0 auto; } .big .pic img { display: block; width: 100%; aspect-ratio: 1; background: #eee; } .bar { position: absolute; aspect-ratio: 1; pointer-events: none; } .big p { min-height: 0; overflow-wrap: anywhere; font-size: 14px; color: #767676; }
+@media (max-width: 760px) { .all { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } }
+</style></head><body><main>
+<header><h1>fraug skin</h1><a href="https://github.com/sma11world" aria-label="sma11world"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../look/globe.png"><img src="../look/globe.gif" width="256" height="256" alt=""></picture></a></header>
+<p>3,143 fraugs out of one pipeline. It reads the character, builds the clay version and learns from its misses. We love a good defect.</p>
+<nav class="go" aria-label="This tool"><a class="main" href="../tool/index.html">make one</a><a href="../index.html">pictures</a><span aria-current="page">all fraugs</span><a href="../making/index.html">how it was made</a><a href="https://github.com/sma11world/fraug-skin">get the tool</a></nav>
+<div class="find" role="group" aria-label="Browse">
+<div class="quiet"><button type="button" id="shuffle">shuffle</button></div>
+<label>find one<input id="q" type="search" placeholder="asset1..." autocomplete="off" spellcheck="false"></label>
+<p id="count" aria-live="polite"></p>
+</div>
+<div class="all" id="all"></div>
+<p id="none" hidden>No fraug with that code yet. <a href="../tool/index.html">Make one</a></p>
+<div id="end"></div>
+<noscript><p>Turn on JavaScript to browse the fraugs.</p></noscript>
+<script src="list.js"></script><script src="censored.js"></script><script src="browse.js"></script><script type="module" src="bars.js"></script>
+<footer>Free, MIT license. The fraug pictures are CC BY 4.0. Made by <a href="https://github.com/sma11world">sma11world</a>, with AI.</footer>
+</main></body></html>
