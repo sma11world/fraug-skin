@@ -1,13 +1,13 @@
 ---
 name: fraug-skin
-description: "Turn any picture or NFT into a fraug (a small handmade clay frog character), as a profile picture or as a meme with fraugs in place of its people. Use when someone wants a fraug pfp, avatar or SKIN, uploads a picture or a meme to turn into fraugs, gives a Cardano NFT (an asset1 fingerprint or unit hex), or asks for another try. Also use to set up the fraug tool, review or share SKINs, teach it a trait or a collection, or explain its words."
+description: "Turn any picture or pfp into a fraug (a small handmade clay frog character), as a profile picture or as a meme with fraugs in place of its people. Use when someone wants a fraug pfp, avatar or SKIN, uploads a picture or a meme to turn into fraugs, gives a Cardano pfp (an asset1 fingerprint or unit hex), or asks for another try. Also use to set up the fraug tool, review or share SKINs, teach it a trait or a collection, or explain its words."
 ---
 
 # Make a fraug
 
 fraug is a small handmade clay frog character. This skill makes two things with it:
 
-- **a profile picture (a SKIN):** a fraug wearing what a figure wears, from any Cardano NFT or
+- **a profile picture (a SKIN):** a fraug wearing what a figure wears, from any Cardano pfp or
   any picture;
 - **a meme:** the person's picture with every person in it replaced by a fraug.
 
@@ -18,7 +18,7 @@ fraug is a small handmade clay frog character. This skill makes two things with 
 - **Never approve, save a rule or spend on your own.** Those are the person's clicks and answers.
 - **Never handle the fal key.** Don't ask for it in chat, don't read or print `.env`, and don't put
   a key in a command. The person types it into their own terminal.
-- **Name NFTs only by fingerprint** (`asset1…`). Never write an NFT's readable name or its
+- **Name pfps only by fingerprint** (`asset1…`). Never write a pfp's readable name or its
   collection's name in chat, file names, commits or pull requests.
 
 ## 1. Connect
@@ -36,11 +36,11 @@ instead: both are in `references/setup.md`.
 
 | They want | Call | Pictures paid for |
 |---|---|---|
-| A fraug from an NFT | `make_skin(asset="asset1…")` | 1, or none if it's already approved or in the shared gallery |
+| A fraug from a pfp | `make_skin(asset="asset1…")` | 1, or none if it's already approved or in the shared gallery |
 | A fraug from a picture | `make_skin(image_path="/full/path.png")` | 1 |
 | Another try, or a change | `regen_skin(…, note="…")` with the same asset or picture | 1 |
 | A meme | `fraugify_meme(image_path="/full/path.png")` | a few: `init` says how many |
-| A meme with one NFT's fraug | the same, with `asset="asset1…"` | a few |
+| A meme with one pfp's fraug | the same, with `asset="asset1…"` | a few |
 | What's spent and left | `spend()` | none |
 
 - The tools read pictures from the computer. If one was only pasted in the chat, ask for its path.

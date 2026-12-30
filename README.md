@@ -1,6 +1,6 @@
 # fraug skin
 
-Turns any picture, NFT or meme into a fraug, a small handmade clay frog. It uses a paid picture service, on your own account.
+Turns any picture, pfp or meme into a fraug, a small handmade clay frog. It uses a paid picture service, on your own account.
 
 **See the page: [sma11world.github.io/fraug-skin](https://sma11world.github.io/fraug-skin/)**
 
@@ -12,7 +12,7 @@ Turns any picture, NFT or meme into a fraug, a small handmade clay frog. It uses
 
 ## what it does
 
-You give it any picture or NFT, and it remakes whoever is in it as one clay frog, with their own clothes and details. Drop in a meme, and it comes back with fraugs in place of the people.
+You give it any picture or pfp, and it remakes whoever is in it as one clay frog, with their own clothes and details. Drop in a meme, and it comes back with fraugs in place of the people.
 
 ## make one
 
@@ -43,7 +43,7 @@ The tool, the gallery and the rules live in [fraug](https://github.com/sma11worl
 
 - You are asked before anything is paid. Claude says what it will make and what it costs.
 - Your key never goes through Claude. You type it into your own terminal. A monthly cap you choose is checked before every paid picture.
-- Pictures that exist are free. If somebody already shared one for your NFT, you get that.
+- Pictures that exist are free. If somebody already shared one for your pfp, you get that.
 - You decide what is kept. Claude never approves a picture for you.
 - This skill is written by `fraug skill` from the fraug project, so change it there, not here.
 
