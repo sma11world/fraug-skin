@@ -1,6 +1,6 @@
 # fraug skin
 
-Turns any picture, pfp or meme into a fraug, a small handmade clay frog. It uses a paid picture service, on your own account.
+Turns any picture, pfp, meme or GIF into a fraug, a small handmade clay frog. It uses a paid picture service, on your own account.
 
 **See the page: [sma11world.github.io/fraug-skin](https://sma11world.github.io/fraug-skin/)**
 
@@ -12,7 +12,7 @@ Turns any picture, pfp or meme into a fraug, a small handmade clay frog. It uses
 
 ## what it does
 
-You give it any picture or pfp, and it remakes whoever is in it as one clay frog, with their own clothes and details. Drop in a meme, and it comes back with fraugs in place of the people.
+You give it any picture or pfp, and it remakes whoever is in it as one clay frog, with their own clothes and details. Drop in a meme or a short GIF, and it comes back with fraugs in place of the people.
 
 ## make one
 
@@ -25,6 +25,7 @@ Then start Claude Code and say one of these:
 - "set up fraug"
 - "make me a fraug from ~/Pictures/me.png"
 - "turn this meme into fraugs: ~/Desktop/meme.png"
+- "turn this GIF into fraugs: ~/Desktop/dance.gif"
 - "make a fraug of asset1…"
 
 Claude finds the tool that makes the pictures, or offers to get it, and walks you through the rest. It works in Claude Code, and in Claude Desktop with the chat tools connected ([setup](references/setup.md)). Claude in a browser or on a phone can't make pictures with it, because the tool and your key stay on your computer.
@@ -35,6 +36,7 @@ Claude finds the tool that makes the pictures, or offers to get it, and walks yo
 - `references/rules.md` has the house rules. They are learned from rejections: every redo records why, and repeat misses become rules.
 - `references/reviewing.md` explains how pictures get checked. Claude looks first, and a person confirms.
 - `references/contributing.md` is about sharing and teaching.
+- `references/gif.md` and `scripts/gif.py` make GIFs, one picture per frame.
 - `references/setup.md` has setup and problems, and `references/lingo.md` has the words.
 
 The tool, the gallery and the rules live in [fraug](https://github.com/sma11world/fraug).

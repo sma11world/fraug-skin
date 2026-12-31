@@ -1,15 +1,16 @@
 ---
 name: fraug-skin
-description: "Turn any picture or pfp into a fraug (a small handmade clay frog character), as a profile picture or as a meme with fraugs in place of its people. Use when someone wants a fraug pfp, avatar or SKIN, uploads a picture or a meme to turn into fraugs, gives a Cardano pfp (an asset1 fingerprint or unit hex), or asks for another try. Also use to set up the fraug tool, review or share SKINs, teach it a trait or a collection, or explain its words."
+description: "Turn any picture or pfp into a fraug (a small handmade clay frog character), as a profile picture or as a meme or GIF with fraugs in place of its people. Use when someone wants a fraug pfp, avatar or SKIN, uploads a picture, a meme or a GIF to turn into fraugs, gives a Cardano pfp (an asset1 fingerprint or unit hex), or asks for another try. Also use to set up the fraug tool, review or share SKINs, teach it a trait or a collection, or explain its words."
 ---
 
 # Make a fraug
 
-fraug is a small handmade clay frog character. This skill makes two things with it:
+fraug is a small handmade clay frog character. This skill makes three things with it:
 
 - **a profile picture (a SKIN):** a fraug wearing what a figure wears, from any Cardano pfp or
   any picture;
-- **a meme:** the person's picture with every person in it replaced by a fraug.
+- **a meme:** the person's picture with every person in it replaced by a fraug;
+- **a GIF:** the same for a short animation, one picture per frame.
 
 ## Always
 
@@ -41,6 +42,7 @@ instead: both are in `references/setup.md`.
 | Another try, or a change | `regen_skin(…, note="…")` with the same asset or picture | 1 |
 | A meme | `fraugify_meme(image_path="/full/path.png")` | a few: `init` says how many |
 | A meme with one pfp's fraug | the same, with `asset="asset1…"` | a few |
+| A GIF | the script in `references/gif.md` | 1 per frame |
 | What's spent and left | `spend()` | none |
 
 - The tools read pictures from the computer. If one was only pasted in the chat, ask for its path.
