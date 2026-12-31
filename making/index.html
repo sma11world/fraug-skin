@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>fraug skin: how it was made</title>
-<meta name="description" content="From my 3D frog, to a LoRA, to one clay picture, to a pipeline that learns from its own mistakes."><meta property="og:title" content="fraug skin: how it was made"><meta property="og:description" content="From my 3D frog, to a LoRA, to one clay picture, to a pipeline that learns from its own mistakes."><meta property="og:image" content="https://sma11world.github.io/fraug-skin/making/final/fraug.jpg"><meta name="twitter:card" content="summary_large_image">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>fraug skin: what happened</title>
+<meta name="description" content="An honest account of what happened to the frog. We weren't there."><meta property="og:title" content="fraug skin: what happened"><meta property="og:description" content="An honest account of what happened to the frog. We weren't there."><meta property="og:image" content="https://sma11world.github.io/fraug-skin/making/final/fraug.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../look/favicon.png"><link rel="stylesheet" href="../look/style.css"><style>
 .lede { font-size: 1.25em; line-height: 1.4; }
 .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
@@ -21,74 +21,75 @@
 .flow li::before { content: counter(s); color: var(--green-dark); }
 table { width: 100%; border-collapse: collapse; margin: 24px 0; } th, td { padding: 12px 16px 12px 0; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; font-weight: 400; } thead th { color: #767676; font-size: 16px; }
 @media (max-width: 760px) { table, tbody, tr, td { display: block; } thead { display: none; } tr { padding: 14px 0; border-bottom: 1px solid #ddd; } td { padding: 0; border: 0; } td:first-child { color: var(--green-dark); } .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trio, .duo { gap: 8px; } .dozen { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .wide { grid-template-columns: 1fr; gap: 8px; margin-bottom: 8px; } .four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .flow li { grid-template-columns: 28px minmax(0, 1fr); } .flow li span { grid-column: 2; } }
+.trio.wall:has(+ .twins) { margin: 0; } .twins { margin: 16px 0 8px; }
 </style></head><body><main>
 <header><h1>fraug skin</h1><a href="https://github.com/sma11world" aria-label="sma11world"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../look/globe.png"><img src="../look/globe.gif" width="256" height="256" alt=""></picture></a></header>
-<p class="lede">I trained 8 models on one frog. Then one picture of a different frog beat them all.</p>
-<nav class="go" aria-label="This tool"><a class="main" href="../tool/index.html">make one</a><a href="../index.html">pictures</a><a href="../gallery/index.html">all fraugs</a><span aria-current="page">how it was made</span><a href="https://github.com/sma11world/fraug-skin">get the tool</a></nav>
-<ul class="nums"><li><b>8</b>LoRAs trained on him</li><li><b>1</b>picture that replaced them</li><li><b>4,694</b>pictures made with it</li><li><b>3,143</b>made the cut</li></ul>
+<p class="lede">An honest account of what happened. We weren't there.</p>
+<nav class="go" aria-label="This tool"><a class="main" href="../tool/index.html">make one</a><a href="../index.html">pictures</a><a href="../gallery/index.html">all fraugs</a><span aria-current="page">what happened</span><a href="https://github.com/sma11world/fraug-skin">get the tool</a></nav>
+<ul class="nums"><li><b>8</b>schools he went to</li><li><b>1</b>photo that did better</li><li><b>4,694</b>frogs came out</li><li><b>3,143</b>we can show you</li></ul>
 
-<h2>1. <a href="https://github.com/sma11world/fraug-3d">My frog</a></h2>
-<p>He was my pfp for five years. Then I showed him to an AI.</p>
+<h2>1. There was a frog</h2>
+<p>He was my profile picture for five years. Nobody said anything.</p>
 <div class="duo"><img src="how/og-pfp.jpg" alt="The original frog pfp, in profile with a sma11 world logo on his white shirt"><img src="how/art-1.jpg" alt="The 3D frog from the front, bright green with big dark lips"><img src="how/art-2.jpg" alt="The 3D frog standing, full body"><img src="how/art-3.jpg" alt="The 3D frog up close, turned to the side"></div>
-<p class="gray">My pfp, July 2021-October 2026, and the 3D renders that came next.</p>
-<p>Then he got bones. One of these lost his eyes.</p>
+<p class="gray">July 2021 to October 2026.</p>
+<p>Then he got bones. One of these lost his eyes. If you find them, they're his.</p>
 <div class="four top tall"><img src="how/pose-1.jpg" loading="lazy" alt="The 3D frog up close, looking sideways"><img src="how/pose-2.jpg" loading="lazy" alt="The 3D frog standing with his hands on his chest"><img src="how/pose-3.jpg" loading="lazy" alt="The 3D frog with both arms thrown up"><img src="how/pose-4.jpg" loading="lazy" alt="The 3D frog from the side, one hand out"></div>
-<p>He's free, rigged and ready to move: <a href="https://github.com/sma11world/fraug-3d">get fraug in 3D</a>.</p>
+<p>He's free, and he'll stand however you like: <a href="https://github.com/sma11world/fraug-3d">take him home in 3D</a>.</p>
 
-<h2>2. Eight LoRAs in six days</h2>
-<p>A LoRA teaches an image model one new thing. Mine learned a frog.</p>
+<h2>2. We sent him to school</h2>
+<p>Eight schools in six days. He learned hats.</p>
 <div class="dozen"><img src="how/lora-1.jpg" loading="lazy" alt="The frog in profile with a rainbow party hat"><img src="how/lora-2.jpg" loading="lazy" alt="The frog in profile in a yellow hooded suit"><img src="how/lora-3.jpg" loading="lazy" alt="The frog in profile with a big afro and an orange shirt"><img src="how/lora-4.jpg" loading="lazy" alt="The frog in profile in a pink outfit with a hood"><img src="how/lora-5.jpg" loading="lazy" alt="The frog in profile with a fuzzy striped hat"><img src="how/lora-6.jpg" loading="lazy" alt="The frog in profile as a superhero in blue with a red cape"><img src="how/lora-7.jpg" loading="lazy" alt="The frog in profile in a red and yellow jester outfit"><img src="how/lora-8.jpg" loading="lazy" alt="The frog in profile with a blue cap"><img src="how/lora-9.jpg" loading="lazy" alt="The frog in profile with a yellow flower shirt"><img src="how/lora-10.jpg" loading="lazy" alt="The frog in profile with a red bobble hat"><img src="how/lora-11.jpg" loading="lazy" alt="The frog in profile with a spiky purple mohawk"><img src="how/lora-12.jpg" loading="lazy" alt="The frog in profile with a black bowler hat and a cigar"></div>
-<p class="gray">FLUX.1 [dev] (<a href="https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md">non-commercial license</a>), a LoRA and a ControlNet.</p>
-<p>One problem: he only knew his good side.</p>
+<p>He only ever faced one way. The teachers thought it was the window.</p>
 
-<h2>3. Then it got weird</h2>
+<h2>3. Then he got a closet</h2>
 <div class="tries">
-<div><div class="pair"><img src="how/try-3.jpg" loading="lazy" alt="The frog in profile with a black tuxedo and bow tie"><img src="how/try-4.jpg" loading="lazy" alt="The frog with a cigar, his lips torn into a broken second mouth"></div><h3>The cigar</h3><p>The tux was bad. The cigar was worse.</p></div>
-<div><div class="pair"><img src="how/try-5.jpg" loading="lazy" alt="fraug in a cream mouse hood and white coat with a slice of pizza in his mouth"><img src="how/try-6.jpg" loading="lazy" alt="fraug in a black horned hood with pixel sunglasses, a halo and a red tail"></div><h3>Everything at once</h3><p>Great outfits. Different frog every time.</p></div>
-<div><div class="pair"><img src="how/try-7.jpg" loading="lazy" alt="fraug in a fuzzy blue shark onesie"><img src="how/try-8.jpg" loading="lazy" alt="fraug in a grey clay dinosaur onesie"></div><h3>Onesies</h3><p>Cute. Too cute.</p></div>
-<div><div class="pair"><img src="how/try-10.jpg" loading="lazy" alt="fraug with black pixel sunglasses"><img src="how/try-12.jpg" loading="lazy" alt="fraug with an old computer on his head, a red jacket and a cheese necklace"></div><h3>Spare parts</h3><p>Clay pieces, stacked by a script.</p></div>
+<div><div class="pair"><img src="how/try-3.jpg" loading="lazy" alt="The frog in profile with a black tuxedo and bow tie"><img src="how/try-4.jpg" loading="lazy" alt="The frog with a cigar, his lips torn into a broken second mouth"></div><h3>The cigar</h3><p>The tux was rented. So was the mouth.</p></div>
+<div><div class="pair"><img src="how/try-5.jpg" loading="lazy" alt="fraug in a cream mouse hood and white coat with a slice of pizza in his mouth"><img src="how/try-6.jpg" loading="lazy" alt="fraug in a black horned hood with pixel sunglasses, a halo and a red tail"></div><h3>Everything at once</h3><p>He couldn't decide, so he didn't.</p></div>
+<div><div class="pair"><img src="how/try-7.jpg" loading="lazy" alt="fraug in a fuzzy blue shark onesie"><img src="how/try-8.jpg" loading="lazy" alt="fraug in a grey clay dinosaur onesie"></div><h3>Onesies</h3><p>He asked if he could keep it. He's wearing it now.</p></div>
+<div><div class="pair"><img src="how/try-10.jpg" loading="lazy" alt="fraug with black pixel sunglasses"><img src="how/try-12.jpg" loading="lazy" alt="fraug with an old computer on his head, a red jacket and a cheese necklace"></div><h3>Spare parts</h3><p>We had some parts left over. Then we had a guy.</p></div>
 </div>
 
 <h2>4. One frog went in. Another came out.</h2>
-<p>He fell down a wormhole.</p>
+<p>He fell down a wormhole. Somebody took photos instead of helping.</p>
 <div class="four top tall"><img src="how/switch-1.jpg" loading="lazy" alt="The old frog at his laptop in front of a board covered in red math"><img src="how/switch-2.jpg" loading="lazy" alt="The board turns green and pulls the frog in, arms and legs out"><img src="how/switch-3.jpg" loading="lazy" alt="The frog falling down a glowing green wormhole, eyes wide open"><img src="how/switch-4.jpg" loading="lazy" alt="A different clay frog falling into a white lab"><img src="how/switch-5.jpg" loading="lazy" alt="The new frog sitting in the lab, sparking, with red clamps on his shoulders"><img src="how/switch-6.jpg" loading="lazy" alt="The new frog standing by a big red lever, with a clay mouse in a lab coat behind him"><img src="how/switch-7.jpg" loading="lazy" alt="The new frog barfing green slime all over the mouse"><img src="how/switch-8.jpg" loading="lazy" alt="The new frog looking at a small skull in a puddle of green slime"></div>
-<p>The new guy was better. Soft clay, a big flat mouth, and he could look you in the eye.</p>
-<p>After five years, the old frog retired.</p>
-<p>Dressing the new one still wasn't easy.</p>
+<p>That's not the same frog. We noticed right away, after a week.</p>
+<p>The old one retired. He got a mug.</p>
+<p>Dressing the new one went great.</p>
 <div class="tries">
-<div><div class="pair"><img src="how/try-13.jpg" loading="lazy" alt="A mouse-eared frog with clown spots and red paint smeared across his face"><img src="how/try-14.jpg" loading="lazy" alt="A mouse-eared frog with camouflage and a dark smear over one ear"></div><h3>No AI, just code</h3><p>Never again.</p></div>
-<div><div class="pair"><img src="how/try-15.jpg" loading="lazy" alt="A mouse-eared frog painted like planet Earth"><img src="how/try-16.jpg" loading="lazy" alt="A frog with antennas, made of moldy cheese"></div><h3>New bodies</h3><p>So close. I only needed 185 of them.</p></div>
+<div><div class="pair"><img src="how/try-13.jpg" loading="lazy" alt="A mouse-eared frog with clown spots and red paint smeared across his face"><img src="how/try-14.jpg" loading="lazy" alt="A mouse-eared frog with camouflage and a dark smear over one ear"></div><h3>We did these by hand</h3><p>You can't tell.</p></div>
+<div><div class="pair"><img src="how/try-15.jpg" loading="lazy" alt="A mouse-eared frog painted like planet Earth"><img src="how/try-16.jpg" loading="lazy" alt="A frog with antennas, made of moldy cheese"></div><h3>New bodies</h3><p>Two down, 183 to go.</p></div>
 </div>
 
-<h2>5. One picture beat them all</h2>
-<p>So I stopped training, and gave the model one picture of him.</p>
-<figure class="ref"><img src="how/reference.jpg" alt="fraug, a plain green clay frog, head and shoulders on grey"><figcaption>Every fraug in the gallery starts here.</figcaption></figure>
+<h2>5. Then we just took his picture</h2>
+<p>One photo. He stood there. That was the whole thing.</p>
+<figure class="ref"><img src="how/reference.jpg" alt="fraug, a plain green clay frog, head and shoulders on grey"><figcaption>Nobody has told him we're done.</figcaption></figure>
 
-<h2>6. Three models, one frog</h2>
-<p>Same picture, same memes. One didn't get him. One drifted. One nailed it.</p>
-<p class="gray">FLUX.2 [dev], Nano Banana 2.1 and GPT Image 2.5. Take a guess.</p>
-
-<h2>7. How he becomes you</h2>
+<div class="hide" data-page="happened" data-say="He's on his break." style="--at:35%"></div>
+<hr class="floor">
+<h2>6. How he turns into you</h2>
 <ol class="flow">
-<li><b>Read</b><span>Your picture or pfp goes in.</span></li>
-<li><b>Rules</b><span>It picks the ones your look needs.</span></li>
-<li><b>Make</b><span>One clay frog, about 4 cents.</span></li>
-<li><b>Judge</b><span>A person says yes or no.</span></li>
-<li><b>Learn</b><span>Hear the same no enough, and it becomes a rule.</span></li>
+<li><b>You</b><span>Send a picture. Any picture.</span></li>
+<li><b>Him</b><span>He looks at it. Longer than you'd like.</span></li>
+<li><b>Clay</b><span>About four cents of it.</span></li>
+<li><b>Somebody</b><span>Says yes or no. It's usually the ears.</span></li>
+<li><b>Him again</b><span>Writes it down. He has one pen.</span></li>
 </ol>
 
-<h2>8. 26% to 73%, no training</h2>
-<p>That's how many got approved on the first try, before and after one new rule.</p>
+<h2>7. He got better</h2>
+<p>He used to get it right one time in four. Now it's almost three. He's been unbearable.</p>
 <div class="trio wall"><img src="how/best-1.jpg" loading="lazy" alt="fraug with a glowing green visor and a torn black jacket"><img src="how/best-2.jpg" loading="lazy" alt="fraug with long horns, an orange snorkel and a purple light sword"><img src="how/best-3.jpg" loading="lazy" alt="fraug in rainbow colors with pixel sunglasses and a gold halo"><img src="how/best-4.jpg" loading="lazy" alt="An all-white fraug with spiral eyes and a black jacket"><img src="how/best-5.jpg" loading="lazy" alt="fraug painted like planet Earth, in a space suit"><img src="how/best-6.jpg" loading="lazy" alt="fraug with a cheese hat, horns, a snorkel and a scythe"><img src="how/best-7.jpg" loading="lazy" alt="fraug with a cheese hat, X eyes and a leather jacket"><img src="how/best-8.jpg" loading="lazy" alt="fraug with red horns and blue lasers coming out of his eyes"><img src="how/best-9.jpg" loading="lazy" alt="fraug with ram horns, an 8-ball on his head and a red track jacket"></div>
 <p><a href="../gallery/index.html">See all 3,220</a></p>
 
-<h2>9. Then we fed it memes</h2>
+<h2>8. Then he saw a meme</h2>
 <div class="wide"><img src="how/meme-1.jpg" loading="lazy" alt="fraug in a striped shirt and suspenders at an office desk, fingers pressed together. It says: New year, new mental issues"><img src="how/meme-2.jpg" loading="lazy" alt="fraug twice, side by side: first calm, then with his mouth wide open in shock"></div>
-<div class="four"><img src="how/meme-3.jpg" loading="lazy" alt="fraug in a suit with his hand over his face"><img src="how/meme-4.jpg" loading="lazy" alt="fraug in a lab coat sipping tea"><img src="how/meme-5.jpg" loading="lazy" alt="fraug leaning back with a glass of red wine"><img src="how/meme-6.jpg" loading="lazy" alt="fraug wrapped up in a blanket"></div>
-<p class="gray">Each one started as a screenshot.</p>
+<div class="trio wall"><img src="how/meme-3.jpg" loading="lazy" alt="fraug in a suit with his hand over his face"><img src="how/meme-5.jpg" loading="lazy" alt="fraug leaning back with a glass of red wine"><img src="how/meme-6.jpg" loading="lazy" alt="fraug wrapped up in a blanket"></div>
+<img class="twins" src="how/meme-7.jpg" width="1136" height="592" loading="lazy" alt="Two identical plain green fraugs pointing at each other next to a police van">
+<p class="gray">He thinks these are family photos. He has them framed.</p>
 
-<h2>10. Your character next?</h2>
-<p>None of this is stuck to a frog. One command starts yours.</p>
-<div class="go"><a class="main" href="https://github.com/sma11world/fraug/blob/main/docs/your-own-character.md">use your character</a></div>
+<h2>9. You next?</h2>
+<p>It doesn't have to be a frog. It just always is.</p>
+<div class="go"><a class="main" href="https://github.com/sma11world/fraug/blob/main/docs/your-own-character.md">bring your own guy</a></div>
+<details class="boring"><summary>the boring part</summary><p>Eight LoRAs in six days, on FLUX.1 [dev] (<a href="https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md">non-commercial license</a>) with a ControlNet. Then one reference picture replaced all of them. FLUX.2 [dev], Nano Banana 2.1 and GPT Image 2.5 got the same test. One rule, frog first, took first-try approvals from 26% to 73%. You read the whole thing. He's touched.</p></details>
+<script src="../look/missing.js"></script>
 <footer>Free, MIT license. The fraug pictures are CC BY 4.0. Made by <a href="https://github.com/sma11world">sma11world</a>, with AI.</footer>
 </main></body></html>

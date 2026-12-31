@@ -92,3 +92,11 @@ footer { margin-top: 72px; }
   #say { min-height: 3em; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .make canvas, .best figcaption { transition: none; } }
+/* He hides behind the thing below him (look/missing.js). */
+.hide { position: relative; height: 54px; margin-top: 24px; overflow: hidden; } .hide + .set, .hide + .all { margin-top: 0; }
+.hide button { position: absolute; left: var(--at); top: 14px; width: 84px; height: 60px; padding: 0; border: 0; background: url(him.webp) top center / 84px auto no-repeat; cursor: pointer; transition: transform .25s; }
+.hide.down button { transform: translateY(60px); pointer-events: none; } .hide button:focus-visible { outline-offset: -3px; }
+.hide p { position: absolute; left: 0; right: 0; bottom: 4px; max-width: none; margin: 0; color: #767676; font-size: 16px; text-align: center; }
+.floor { height: 0; margin: 0 0 40px; border: 0; border-top: 1px solid #ddd; }
+.boring { margin-top: 64px; color: #767676; font-size: 16px; } .boring summary { cursor: pointer; } .boring p { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .hide button { transition: none; } }

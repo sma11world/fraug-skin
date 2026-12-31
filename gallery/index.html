@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>fraug skin: all fraugs</title>
-<meta name="description" content="3,220 fraugs out of one pipeline. Browse them all."><meta property="og:title" content="fraug skin: all fraugs"><meta property="og:description" content="3,220 fraugs out of one pipeline. Browse them all."><meta property="og:image" content="https://sma11world.github.io/fraug-skin/making/final/fraug.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="3,220 fraugs. One got out."><meta property="og:title" content="fraug skin: all fraugs"><meta property="og:description" content="3,220 fraugs. One got out."><meta property="og:image" content="https://sma11world.github.io/fraug-skin/making/final/fraug.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../look/favicon.png"><link rel="stylesheet" href="../look/style.css"><style>
 .all { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
 .all a { position: relative; overflow: hidden; display: block; background: #eee; aspect-ratio: 1; }
@@ -11,18 +11,20 @@
 @media (max-width: 760px) { .all { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } }
 </style></head><body><main>
 <header><h1>fraug skin</h1><a href="https://github.com/sma11world" aria-label="sma11world"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../look/globe.png"><img src="../look/globe.gif" width="256" height="256" alt=""></picture></a></header>
-<p>3,220 fraugs out of one pipeline. It reads the character, builds the clay version and learns from its misses. We love a good defect.</p>
-<nav class="go" aria-label="This tool"><a class="main" href="../tool/index.html">make one</a><a href="../index.html">pictures</a><span aria-current="page">all fraugs</span><a href="../making/index.html">how it was made</a><a href="https://github.com/sma11world/fraug-skin">get the tool</a></nav>
+<p>3,220 fraugs. One got out. He's hiding on this page, and he thinks it's going well.</p>
+<nav class="go" aria-label="This tool"><a class="main" href="../tool/index.html">make one</a><a href="../index.html">pictures</a><span aria-current="page">all fraugs</span><a href="../making/index.html">what happened</a><a href="https://github.com/sma11world/fraug-skin">get the tool</a></nav>
 <div class="find" role="group" aria-label="Browse">
 <div class="kinds" id="artists" role="group" aria-label="Artist"><button type="button" data-by="" aria-pressed="true">everyone</button><button type="button" data-by="sma11world" aria-pressed="false">sma11world</button><button type="button" data-by="7lbs" aria-pressed="false">7lbs</button></div>
 <div class="quiet"><button type="button" id="shuffle">shuffle</button></div>
 <label>find one<input id="q" type="search" placeholder="asset1..." autocomplete="off" spellcheck="false"></label>
 <p id="count" aria-live="polite"></p>
 </div>
+<div class="hide" data-page="all" data-say="No, that's a different one." style="--at:80%"></div>
 <div class="all" id="all"></div>
-<p id="none" hidden>No fraug with that code yet. <a href="../tool/index.html">Make one</a></p>
+<p id="none" hidden>We don't have that one. Did you check your coat? You can also <a href="../tool/index.html">make one</a>.</p>
 <div id="end"></div>
 <noscript><p>Turn on JavaScript to browse the fraugs.</p></noscript>
-<script src="list.js"></script><script src="list-7lbs.js"></script><script src="censored.js"></script><script src="browse.js"></script><script type="module" src="bars.js"></script>
+<script src="facts.js"></script><script src="list.js"></script><script src="list-7lbs.js"></script><script src="censored.js"></script><script src="browse.js"></script><script type="module" src="bars.js"></script>
+<script src="../look/missing.js"></script>
 <footer>Free, MIT license. The fraug pictures are CC BY 4.0. Made by <a href="https://github.com/sma11world">sma11world</a> and <a href="https://github.com/7lbs">7lbs</a>, with AI.</footer>
 </main></body></html>
